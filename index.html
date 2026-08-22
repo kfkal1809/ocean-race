@@ -72,7 +72,7 @@
 
     function startRace(){
       clearInterval(timer);ui.startScreen.classList.add('hidden');ui.resultScreen.classList.add('hidden');ui.gameScreen.classList.remove('hidden');usedCards=0;elapsedRaceMs=0;reachedCardPoints=new Set();cardOpen=false;
-      racers=Object.keys(CHARACTER_DATA).map((name,index)=>({name,isPlayer:name===chosen,distance:0,speed:1.05+index*.025,maxSpeed:4.35+Math.random()*.42,acceleration:.085+Math.random()*.025,engineMs:0,routeMs:0,stormMs:0,happyMs:0,pirateMs:0,aiCardPoints:new Set(),finished:false,finishTime:null}));
+      racers=Object.keys(CHARACTER_DATA).map((name,index)=>({name,isPlayer:name===chosen,distance:0,speed:1.05+index*.025,maxSpeed:4.35+Math.random()*.42,acceleration:.085+Math.random()*.025,engineMs:0,routeMs:0,stormMs:0,happyMs:0,pirateMs:0,aiCardPoints:new Set(),lastAiTarget:null,finished:false,finishTime:null}));
       makeLanes();hideCards();running=true;updateUI();timer=setInterval(tick,TICK_MS);
     }
 
@@ -141,9 +141,10 @@
     }
 
     function chooseAiTarget(ai){
-      const player=racers.find(racer=>racer.isPlayer&&!racer.finished);
-      if(player&&Math.random()<.65)return player;
-      return sortedRacers().find(racer=>racer.name!==ai.name&&!racer.finished)||player;
+      const opponents=racers.filter(racer=>racer.name!==ai.name&&!racer.finished);
+      if(!opponents.length)return null;
+      const freshTargets=opponents.filter(racer=>racer.name!==ai.lastAiTarget),pool=freshTargets.length?freshTargets:opponents;
+      const target=pool[Math.floor(Math.random()*pool.length)];ai.lastAiTarget=target.name;return target;
     }
 
     function useAiCard(ai,type){
