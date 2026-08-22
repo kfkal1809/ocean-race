@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#8edcff" />
+  <meta name="description" content="해남, 해녀, 해적왕, 콩지가 펼치는 귀여운 미니 선박 레이스" />
+  <title>바다 위 레이스</title>
+  <style>
+    :root{--ink:#173b59;--muted:#607a91;--yellow:#ffc54b;--panel:#f9fdff;--shadow:0 8px 22px #075a8a22}
+    *{box-sizing:border-box}html,body{min-height:100%}body{margin:0;background:#dff5ff;color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}button{font:inherit}button:focus-visible{outline:3px solid #234f72;outline-offset:3px}.hidden{display:none!important}
+    .app{width:100%;max-width:430px;min-height:100vh;min-height:100dvh;margin:auto;position:relative;overflow:hidden;background:radial-gradient(circle at 12% 9%,#ffffffaa 0 5px,transparent 6px),radial-gradient(circle at 82% 15%,#ffffff99 0 4px,transparent 5px),linear-gradient(#9fe0ff 0 30%,#42b4e8 30% 100%);box-shadow:0 0 34px #0d6d9833}.header{text-align:center;padding:calc(15px + env(safe-area-inset-top)) 12px 8px}.title{display:inline-block;padding:9px 17px;border:3px solid #6a5133;border-radius:23px;background:#fff9e8;box-shadow:0 4px 0 #0002;font-size:clamp(22px,6.4vw,26px);font-weight:1000;letter-spacing:-.04em}.title b{color:#e85f55}.pill{display:inline-block;margin-top:9px;padding:6px 12px;border-radius:999px;background:#fffddd;font-size:12px;font-weight:800}
+    .panel{margin:12px;padding:18px;border:1px solid #fff;border-radius:22px;background:var(--panel);box-shadow:var(--shadow)}.panel h2{margin:0 0 6px;font-size:20px}.panel p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0 16px}.char{min-height:132px;padding:8px;border:3px solid transparent;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 3px 9px #35607913;font-weight:900;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}.char:active{transform:translateY(2px) scale(.98)}.char.sel{border-color:#f3b827;background:#fff8d7}.choice-art{display:block;width:92px;height:92px;margin:0 auto;object-fit:contain;filter:drop-shadow(0 3px 2px #2d5a7020)}.char-name{display:block;margin-top:2px;font-size:15px}.char-role{display:block;margin-top:1px;color:#7890a2;font-size:10px;font-weight:800}.primary{width:100%;min-height:52px;padding:13px 15px;border:0;border-radius:16px;background:var(--yellow);color:#563b12;box-shadow:0 4px 0 #d99626;font-size:18px;font-weight:1000;cursor:pointer}.primary:active{transform:translateY(3px);box-shadow:0 1px 0 #d99626}
+    .game-header{padding-bottom:5px}.game-header .title{padding:6px 14px;border-width:2px;font-size:20px}.topbar{display:flex;justify-content:space-between;gap:5px;padding:3px 10px 5px}.badge{min-width:70px;padding:6px 8px;border-radius:999px;background:#fffffff0;font-size:10.5px;font-weight:900;text-align:center}.effect-badge{color:#47677e}.effect-badge.active{color:#1a678e;background:#fff7b8}.ranking{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px 8px 7px}.rank{overflow:hidden;padding:4px 2px;border:2px solid transparent;border-radius:12px;background:#fffffff0;font-size:10px;font-weight:900;text-align:center;text-overflow:ellipsis;white-space:nowrap}.rank.me{border-color:#ffd35a;background:#fffad7}.rank-thumb{display:block;width:32px;height:32px;margin:0 auto 1px;object-fit:contain}
+    .race{height:350px;position:relative;overflow:hidden;border-block:1px solid #ffffff66;background:linear-gradient(90deg,transparent 0 24.8%,#ffffff24 25% 25.4%,transparent 25.6% 49.8%,#ffffff24 50% 50.4%,transparent 50.6% 74.8%,#ffffff24 75% 75.4%,transparent 75.6%),repeating-linear-gradient(0deg,transparent 0 31px,#ffffff20 32px,transparent 38px)}.race:before,.race:after{content:"";position:absolute;left:-20%;width:145%;height:18px;z-index:0;opacity:.33;background:repeating-radial-gradient(ellipse at 50% 100%,transparent 0 15px,#fff 16px 18px,transparent 19px 31px);animation:drift 5s linear infinite}.race:before{top:82px}.race:after{top:250px;animation-delay:-2.5s}@keyframes drift{to{transform:translateX(40px)}}.goal{position:absolute;inset:0 14px 0 auto;z-index:1;width:6px;border-inline:1px solid #fff;background:repeating-linear-gradient(0deg,#fff 0 8px,#1d3342 8px 16px)}.goal-label{position:absolute;top:5px;right:23px;z-index:2;color:#fff;font-size:9px;font-weight:1000;text-shadow:0 1px 3px #0006}.lane{height:84px;position:relative;z-index:2;border-bottom:1px dashed #ffffff43}.lane.player-lane{background:linear-gradient(90deg,#fff0,#fff3,#fff0)}.racer{width:82px;position:absolute;top:3px;left:5px;text-align:center;transition:left .1s linear;will-change:left}.name{overflow:hidden;color:#fff;font-size:10.5px;font-weight:1000;text-overflow:ellipsis;text-shadow:0 2px 3px #0006;white-space:nowrap}.racer-art{display:block;width:78px;height:64px;margin:-2px auto 0;object-fit:contain;filter:drop-shadow(0 4px 2px #07507930)}.boost{animation:boost .25s infinite alternate}.storm{animation:storm .18s infinite alternate}@keyframes boost{to{transform:translateX(5px);filter:drop-shadow(-7px 1px 1px #fff8)}}@keyframes storm{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+    .progressbox{padding:10px 14px calc(12px + env(safe-area-inset-bottom))}.progress-wrap{position:relative}.progress{height:13px;overflow:hidden;border:2px solid #ffffff99;border-radius:999px;background:#ffffffb8}.fill{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ffe375,#ffb62f);transition:width .1s linear}.milestone{width:7px;height:7px;position:absolute;top:3px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #137bab55}.m1{left:25%}.m2{left:50%}.m3{left:75%}.status{display:flex;justify-content:space-between;margin-top:6px;color:#fff;font-size:11px;font-weight:900}
+    .card-backdrop{display:none;position:absolute;inset:0;z-index:9;background:#06446652;backdrop-filter:blur(1.5px)}.cardpanel{display:none;position:absolute;right:0;bottom:0;left:0;z-index:10;padding:13px 9px calc(16px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:#f9fdff;box-shadow:0 -8px 22px #00406633}.cardtitle{margin-bottom:10px;font-size:15px;font-weight:1000;text-align:center}.cardhint{display:block;margin-top:2px;color:#6c8294;font-size:10px}.cards{display:flex;gap:6px;justify-content:center}.card{width:31.5%;min-height:142px;padding:8px 5px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;border:3px solid;border-radius:15px;color:var(--ink);font-weight:800;cursor:pointer;transition:transform .15s}.card:active{transform:translateY(3px) scale(.98)}.engine{border-color:#76a96c;background:#eff9ea}.route{border-color:#5d9ad0;background:#edf7ff}.typhoon{border-color:#9a78bb;background:#f6efff}.cardname{min-height:34px;display:grid;place-items:center;font-size:12.5px;font-weight:1000;line-height:1.25}.cardicon{font-size:32px}.cardcopy{font-size:10px;line-height:1.35}.targets{display:none;margin-top:10px;color:var(--ink);font-size:12px;text-align:center}.targetbtn{min-height:38px;margin:5px 2px 0;padding:8px 9px;border:2px solid #b7d8e8;border-radius:12px;background:#fff;color:var(--ink);font-weight:900;box-shadow:0 2px 6px #0002}
+    .pop{position:absolute;top:43%;left:50%;z-index:11;width:max-content;max-width:calc(100% - 32px);padding:10px 16px;border-radius:18px;background:#fff;box-shadow:0 8px 18px #0003;font-size:15px;font-weight:1000;opacity:0;pointer-events:none;text-align:center;transform:translate(-50%,-50%)}.pop.show{animation:pop 1.15s}@keyframes pop{0%{opacity:0;transform:translate(-50%,-20%)}20%,75%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0}}
+    #resultScreen{margin-top:calc(18px + env(safe-area-inset-top));text-align:center}.result-kicker{color:#71899b;font-size:12px;font-weight:900}.winner{margin:9px 0 13px;color:#e98217;font-size:25px;font-weight:1000}.winner-art{width:125px;height:125px;object-fit:contain}.resultrow{display:grid;grid-template-columns:34px 42px 1fr auto;align-items:center;gap:5px;margin:7px 0;padding:8px;border:2px solid transparent;border-radius:13px;background:#fff;font-weight:900;text-align:left}.resultrow.me{border-color:#ffd35a;background:#fffbea}.result-thumb{width:42px;height:42px;object-fit:contain}.place{color:#e98a1e;font-size:16px}.time{color:#7990a2;font-size:10.5px}.result-summary{margin:12px 0 15px;padding:9px;border-radius:13px;background:#eaf8ff;color:#48718d;font-size:12px;font-weight:800}
+    @media(max-width:350px),(max-height:700px){.header{padding-top:calc(8px + env(safe-area-inset-top))}.title{font-size:21px}.panel{padding:14px}.choices{margin-block:10px}.char{min-height:105px;padding:5px}.choice-art{width:70px;height:70px}.race{height:306px}.lane{height:73px}.racer{top:1px}.racer-art{height:55px}.card{min-height:126px}.cardicon{font-size:28px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main class="app" id="app">
+    <section id="startScreen">
+      <div class="header"><div class="title">⚓ 바다 위 <b>레이스</b></div><br><div class="pill">카드로 승부하는 1분 미니 선박 레이스</div></div>
+      <div class="panel"><h2>누구로 출항할까요?</h2><p>한 명을 고르면 나머지 세 명은 AI가 달려요.</p><div class="choices" id="choices"></div><button id="startBtn" class="primary" type="button">⚓ 출항!</button></div>
+    </section>
+
+    <section id="gameScreen" class="hidden" aria-label="레이스 화면">
+      <div class="header game-header"><div class="title">⚓ 바다 위 <b>레이스</b></div></div>
+      <div class="topbar"><span id="lap" class="badge">LAP 1/3</span><span id="effectBadge" class="badge effect-badge">효과 없음</span><span id="count" class="badge">카드 0/3</span></div>
+      <div id="ranking" class="ranking" aria-label="실시간 순위"></div>
+      <div class="race" id="raceTrack"><span class="goal-label">GOAL</span><div class="goal" aria-hidden="true"></div><div id="lanes"></div><div id="pop" class="pop" role="status" aria-live="polite"></div></div>
+      <div class="progressbox"><div class="progress-wrap"><div class="progress" role="progressbar" aria-label="내 레이스 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill" class="fill"></div></div><span class="milestone m1" aria-hidden="true"></span><span class="milestone m2" aria-hidden="true"></span><span class="milestone m3" aria-hidden="true"></span></div><div class="status"><span>START</span><span id="myRank">현재 1위</span><span>GOAL 🏁</span></div></div>
+      <div id="cardBackdrop" class="card-backdrop" aria-hidden="true"></div>
+      <div id="cardPanel" class="cardpanel" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+        <div id="cardTitle" class="cardtitle">⭐ 카드를 선택하세요!<span class="cardhint">선택하는 동안 레이스는 잠시 멈춰요.</span></div>
+        <div class="cards">
+          <button class="card engine" data-card="engine" type="button"><span class="cardname">기관 출력 상승</span><span class="cardicon">⚙️</span><span class="cardcopy">6초 동안<br><b>가속력 증가</b></span></button>
+          <button class="card route" data-card="route" type="button"><span class="cardname">항로 최적화</span><span class="cardicon">🧭</span><span class="cardcopy">8초 동안<br><b>최고속도 증가</b></span></button>
+          <button class="card typhoon" data-card="typhoon" type="button"><span class="cardname">태풍 발생</span><span class="cardicon">🌪️</span><span class="cardcopy">선택한 상대<br><b>5초 감속</b></span></button>
+        </div>
+        <div id="targets" class="targets"><b>🌪️ 태풍을 보낼 상대를 선택하세요</b><div id="targetBtns"></div></div>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="panel hidden" aria-label="레이스 결과"><div class="result-kicker">🏁 레이스 종료!</div><img id="winnerArt" class="winner-art" alt=""><div id="winner" class="winner"></div><div id="results"></div><div id="resultSummary" class="result-summary"></div><button id="againBtn" class="primary" type="button">🔄 한 판 더!</button></section>
+  </main>
+
+  <script>
+    const CHARACTER_DATA={
+      해남:{image:'assets/haenam.png',role:'씩씩한 항해사'},
+      해녀:{image:'assets/haenyeo.png',role:'야무진 항해사'},
+      해적왕:{image:'assets/pirate.png',role:'파도 위의 승부사'},
+      콩지:{image:'assets/kongji.png',role:'연한 베이지 푸들'}
+    };
+    const TOTAL_DISTANCE=1000,TICK_MS=100,CARD_POINTS=[25,50,75];
+    const ui={
+      startScreen:document.getElementById('startScreen'),gameScreen:document.getElementById('gameScreen'),resultScreen:document.getElementById('resultScreen'),choices:document.getElementById('choices'),startBtn:document.getElementById('startBtn'),againBtn:document.getElementById('againBtn'),lap:document.getElementById('lap'),count:document.getElementById('count'),effectBadge:document.getElementById('effectBadge'),ranking:document.getElementById('ranking'),raceTrack:document.getElementById('raceTrack'),lanes:document.getElementById('lanes'),fill:document.getElementById('fill'),progress:document.querySelector('.progress'),myRank:document.getElementById('myRank'),cardPanel:document.getElementById('cardPanel'),cardBackdrop:document.getElementById('cardBackdrop'),targets:document.getElementById('targets'),targetBtns:document.getElementById('targetBtns'),pop:document.getElementById('pop'),winnerArt:document.getElementById('winnerArt'),winner:document.getElementById('winner'),results:document.getElementById('results'),resultSummary:document.getElementById('resultSummary')
+    };
+    let chosen='해남',racers=[],timer=null,running=false,cardOpen=false,usedCards=0,reachedCardPoints=new Set(),elapsedRaceMs=0;
+
+    function renderChoices(){
+      ui.choices.innerHTML=Object.entries(CHARACTER_DATA).map(([name,data])=>`<button class="char${name===chosen?' sel':''}" data-name="${name}" type="button" aria-pressed="${name===chosen}"><img class="choice-art" src="${data.image}" alt="${name} 캐릭터"><span class="char-name">${name}</span><span class="char-role">${data.role}</span></button>`).join('');
+      ui.choices.querySelectorAll('.char').forEach(button=>button.addEventListener('click',()=>{chosen=button.dataset.name;renderChoices()}));
+    }
+
+    function startRace(){
+      clearInterval(timer);ui.startScreen.classList.add('hidden');ui.resultScreen.classList.add('hidden');ui.gameScreen.classList.remove('hidden');usedCards=0;elapsedRaceMs=0;reachedCardPoints=new Set();cardOpen=false;
+      racers=Object.keys(CHARACTER_DATA).map((name,index)=>({name,isPlayer:name===chosen,distance:0,speed:1.05+index*.025,maxSpeed:4.35+Math.random()*.42,acceleration:.085+Math.random()*.025,engineMs:0,routeMs:0,stormMs:0,finished:false,finishTime:null}));
+      makeLanes();hideCards();running=true;updateUI();timer=setInterval(tick,TICK_MS);
+    }
+
+    function makeLanes(){
+      ui.lanes.innerHTML='';racers.forEach(racer=>{const lane=document.createElement('div');lane.className=`lane${racer.isPlayer?' player-lane':''}`;lane.innerHTML=`<div class="racer" id="r-${racer.name}"><div class="name">${racer.isPlayer?'⭐ ':''}${racer.name}</div><img class="racer-art" src="${CHARACTER_DATA[racer.name].image}" alt="${racer.name}"></div>`;ui.lanes.appendChild(lane)});
+    }
+
+    function tick(){
+      if(!running||cardOpen)return;
+      racers.forEach(racer=>{
+        if(racer.finished)return;let acceleration=racer.acceleration,maxSpeed=racer.maxSpeed,distanceBoost=1;
+        if(racer.engineMs>0){acceleration*=2.8;distanceBoost=1.13;racer.engineMs=Math.max(0,racer.engineMs-TICK_MS)}
+        if(racer.routeMs>0){maxSpeed*=1.24;racer.routeMs=Math.max(0,racer.routeMs-TICK_MS)}
+        if(racer.stormMs>0){maxSpeed*=.70;racer.speed*=.985;racer.stormMs=Math.max(0,racer.stormMs-TICK_MS)}
+        const waveDrag=.986+Math.random()*.014,aiBalance=racer.isPlayer?1:.993+Math.random()*.014;
+        racer.speed=Math.min(maxSpeed,(racer.speed+acceleration)*waveDrag)*aiBalance;racer.distance+=racer.speed*distanceBoost;
+        if(racer.distance>=TOTAL_DISTANCE){racer.distance=TOTAL_DISTANCE;racer.finished=true;racer.finishTime=elapsedRaceMs}
+      });
+      elapsedRaceMs+=TICK_MS;updateUI();checkForCard();checkFinish();
+    }
+
+    function sortedRacers(){return[...racers].sort((a,b)=>{if(a.finished&&b.finished)return a.finishTime-b.finishTime;if(a.finished)return-1;if(b.finished)return 1;return b.distance-a.distance})}
+
+    function updateUI(){
+      if(!racers.length)return;const sorted=sortedRacers();
+      ui.ranking.innerHTML=sorted.map((racer,index)=>`<div class="rank${racer.isPlayer?' me':''}"><img class="rank-thumb" src="${CHARACTER_DATA[racer.name].image}" alt="">${index+1}위 ${racer.name}</div>`).join('');
+      const maxMove=Math.max(0,ui.raceTrack.clientWidth-96);racers.forEach(racer=>{const element=document.getElementById(`r-${racer.name}`);if(!element)return;element.style.left=`${5+(racer.distance/TOTAL_DISTANCE)*maxMove}px`;element.classList.toggle('boost',racer.engineMs>0||racer.routeMs>0);element.classList.toggle('storm',racer.stormMs>0)});
+      const player=racers.find(racer=>racer.isPlayer),progress=Math.min(100,player.distance/TOTAL_DISTANCE*100),playerRank=sorted.findIndex(racer=>racer.name===player.name)+1;
+      ui.fill.style.width=`${progress}%`;ui.progress.setAttribute('aria-valuenow',Math.round(progress));ui.lap.textContent=`LAP ${progress>=66.67?3:progress>=33.34?2:1}/3`;ui.myRank.textContent=`현재 ${playerRank}위`;ui.count.textContent=`카드 ${usedCards}/3`;
+      if(player.engineMs>0){ui.effectBadge.textContent=`⚙️ ${(player.engineMs/1000).toFixed(1)}초`;ui.effectBadge.classList.add('active')}else if(player.routeMs>0){ui.effectBadge.textContent=`🧭 ${(player.routeMs/1000).toFixed(1)}초`;ui.effectBadge.classList.add('active')}else{ui.effectBadge.textContent=cardOpen?'⏸ 선택 중':'효과 없음';ui.effectBadge.classList.toggle('active',cardOpen)}
+    }
+
+    function checkForCard(){
+      if(cardOpen)return;const player=racers.find(racer=>racer.isPlayer),progress=player.distance/TOTAL_DISTANCE*100,point=CARD_POINTS.find(value=>progress>=value&&!reachedCardPoints.has(value));if(point===undefined)return;
+      reachedCardPoints.add(point);cardOpen=true;ui.cardPanel.style.display='block';ui.cardBackdrop.style.display='block';ui.targets.style.display='none';updateUI();requestAnimationFrame(()=>ui.cardPanel.querySelector('.card')?.focus());
+    }
+    function hideCards(){ui.cardPanel.style.display='none';ui.cardBackdrop.style.display='none';ui.targets.style.display='none';cardOpen=false;updateUI()}
+
+    function applyCard(type){
+      if(!cardOpen)return;const player=racers.find(racer=>racer.isPlayer);
+      if(type==='engine'){player.engineMs=6000;usedCards+=1;flash('⚙️ 기관 출력 상승! 빠르게 가속해요');hideCards();return}
+      if(type==='route'){player.routeMs=8000;usedCards+=1;flash('🧭 항로 최적화! 최고속도 상승');hideCards();return}
+      const availableTargets=racers.filter(racer=>!racer.isPlayer&&!racer.finished);
+      if(!availableTargets.length){usedCards+=1;flash('🌪️ 태풍을 보낼 상대가 없어요!');hideCards();return}
+      ui.targets.style.display='block';ui.targetBtns.innerHTML=availableTargets.map(target=>`<button class="targetbtn" data-target="${target.name}" type="button"><img src="${CHARACTER_DATA[target.name].image}" alt="" width="28" height="28" style="object-fit:contain;vertical-align:middle"> ${target.name}</button>`).join('');
+      ui.targetBtns.querySelectorAll('.targetbtn').forEach(button=>button.addEventListener('click',()=>{const target=racers.find(racer=>racer.name===button.dataset.target);if(!target)return;target.stormMs=5000;usedCards+=1;flash(`🌪️ ${target.name}에게 태풍!`);hideCards()}));ui.targetBtns.querySelector('.targetbtn')?.focus();
+    }
+
+    function flash(message){ui.pop.textContent=message;ui.pop.classList.remove('show');void ui.pop.offsetWidth;ui.pop.classList.add('show')}
+    function checkFinish(){if(!racers.every(racer=>racer.finished))return;clearInterval(timer);running=false;setTimeout(showResult,350)}
+    function showResult(){
+      hideCards();ui.gameScreen.classList.add('hidden');ui.resultScreen.classList.remove('hidden');const sorted=sortedRacers(),playerPlace=sorted.findIndex(racer=>racer.isPlayer)+1,winner=sorted[0];
+      ui.winnerArt.src=CHARACTER_DATA[winner.name].image;ui.winnerArt.alt=`우승한 ${winner.name}`;ui.winner.textContent=`🏆 ${winner.name} 우승!`;
+      ui.results.innerHTML=sorted.map((racer,index)=>`<div class="resultrow${racer.isPlayer?' me':''}"><span class="place">${index+1}위</span><img class="result-thumb" src="${CHARACTER_DATA[racer.name].image}" alt=""><span>${racer.name}${racer.isPlayer?' ⭐ 나':''}</span><span class="time">${(racer.finishTime/1000).toFixed(1)}초</span></div>`).join('');
+      ui.resultSummary.textContent=`내 결과 ${playerPlace}위 · 카드 ${usedCards}장 사용 · ${(elapsedRaceMs/1000).toFixed(1)}초 완주`;ui.againBtn.focus();
+    }
+    function resetGame(){clearInterval(timer);running=false;cardOpen=false;racers=[];ui.resultScreen.classList.add('hidden');ui.gameScreen.classList.add('hidden');ui.startScreen.classList.remove('hidden');ui.startBtn.focus()}
+
+    renderChoices();ui.startBtn.addEventListener('click',startRace);ui.againBtn.addEventListener('click',resetGame);document.querySelectorAll('[data-card]').forEach(button=>button.addEventListener('click',()=>applyCard(button.dataset.card)));
+  </script>
+</body>
+</html>
